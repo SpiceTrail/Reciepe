@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Trail - Share Your Recipe</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🌶️ Spice Trail</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="recipes.html" class="nav-link">Recipes</a></li>
+                <li class="nav-item"><a href="categories.html" class="nav-link">Categories</a></li>
+                <li class="nav-item"><a href="post-recipe.html" class="nav-link">Post Recipe</a></li>
+                <li class="nav-item"><a href="chef-sadiq.html" class="nav-link">Chef Sadiq</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Recipe Form Section -->
+    <section class="recipe-form-section">
+        <div class="container">
+            <h2 class="section-title">Share Your Culinary Creation</h2>
+            <form id="recipeForm" class="recipe-form">
+                <div class="form-group">
+                    <label for="recipeTitle">Recipe Title *</label>
+                    <input type="text" id="recipeTitle" name="title" required placeholder="e.g., Spicy Chicken Curry">
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeDescription">Description *</label>
+                    <textarea id="recipeDescription" name="description" required placeholder="Describe your recipe..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipeCategory">Category *</label>
+                        <select id="recipeCategory" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="Thai Cuisine">Thai Cuisine</option>
+                            <option value="Italian">Italian</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="Indian">Indian</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Healthy">Healthy</option>
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Vegan">Vegan</option>
+                            <option value="Desserts">Desserts</option>
+                            <option value="Quick & Easy">Quick & Easy</option>
+                            <option value="Comfort Food">Comfort Food</option>
+                            <option value="Spicy Dishes">Spicy Dishes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipeTime">Preparation Time *</label>
+                        <input type="text" id="recipeTime" name="time" required placeholder="e.g., 30 min">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeImage">Recipe Emoji</label>
+                    <select id="recipeImage" name="image">
+                        <option value="🍛">🍛 Curry</option>
+                        <option value="🍕">🍕 Pizza</option>
+                        <option value="🥗">🥗 Salad</option>
+                        <option value="🍝">🍝 Pasta</option>
+                        <option value="🍣">🍣 Sushi</option>
+                        <option value="🍔">🍔 Burger</option>
+                        <option value="🌮">🌮 Taco</option>
+                        <option value="🍰">🍰 Cake</option>
+                        <option value="🍪">🍪 Cookie</option>
+                        <option value="🥘">🥘 Paella</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeIngredients">Ingredients * (one per line)</label>
+                    <textarea id="recipeIngredients" name="ingredients" required placeholder="2 cups flour&#10;1 tsp salt&#10;3 eggs"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeInstructions">Instructions * (one step per line)</label>
+                    <textarea id="recipeInstructions" name="instructions" required placeholder="Step 1: Preheat oven to 350°F&#10;Step 2: Mix dry ingredients"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">Share Recipe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Spice Trail</h3>
+                    <p>Discover, create, and share amazing recipes from around the world.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="post-recipe.html">Submit Recipe</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#">Instagram</a>
+                        <a href="#">Facebook</a>
+                        <a href="#">Pinterest</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Spice Trail. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('recipeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                title: document.getElementById('recipeTitle').value,
+                description: document.getElementById('recipeDescription').value,
+                category: document.getElementById('recipeCategory').value,
+                time: document.getElementById('recipeTime').value,
+                image: document.getElementById('recipeImage').value,
+                ingredients: document.getElementById('recipeIngredients').value,
+                instructions: document.getElementById('recipeInstructions').value
+            };
+
+            // Validate form
+            const errors = window.SpiceTrail.validateRecipeForm(formData);
+            if (errors.length > 0) {
+                alert('Please fix the following errors:\n' + errors.join('\n'));
+                return;
+            }
+
+            // Process ingredients and instructions
+            formData.ingredients = formData.ingredients.split('\n').filter(line => line.trim());
+            formData.instructions = formData.instructions.split('\n').filter(line => line.trim());
+
+            // Save recipe
+            const newRecipe = window.SpiceTrail.saveRecipe(formData);
+            
+            // Show success message
+            window.SpiceTrail.showToast('Recipe submitted successfully!', 'success');
+            
+            // Reset form
+            this.reset();
+            
+            // Redirect to recipes page after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'recipes.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

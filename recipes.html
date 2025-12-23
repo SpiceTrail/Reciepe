@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Spice Trail - Browse Recipes</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🌶️ Spice Trail</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="recipes.html" class="nav-link">Recipes</a></li>
+                <li class="nav-item"><a href="categories.html" class="nav-link">Categories</a></li>
+                <li class="nav-item"><a href="post-recipe.html" class="nav-link">Post Recipe</a></li>
+                <li class="nav-item"><a href="chef-sadiq.html" class="nav-link">Chef Sadiq</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Recipes Section -->
+    <section class="recipes-section">
+        <div class="container">
+            <h2 class="section-title">Browse Recipes</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for recipes..." disabled />
+                <button id="searchButton" disabled>Search</button>
+            </div>
+            <div class="recipes-grid" id="recipesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Spice Trail</h3>
+                    <p>Discover, create, and share amazing recipes from around the world.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="post-recipe.html">Submit Recipe</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#">Instagram</a>
+                        <a href="#">Facebook</a>
+                        <a href="#">Pinterest</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Spice Trail. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const recipesGrid = document.getElementById('recipesGrid');
+            const API_KEY = '3e30507fbf7146479a643a74353dea39';
+            const numberOfRecipes = 20;
+
+            async function fetchRecipes() {
+                try {
+                    const response = await fetch(`https://api.spoonacular.com/recipes/random?number=${numberOfRecipes}&apiKey=${API_KEY}`);
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    const data = await response.json();
+                    displayRecipes(data.recipes);
+                } catch (error) {
+                    console.error('Error fetching recipes:', error);
+                    recipesGrid.innerHTML = '<p>Error fetching recipes. Please try again later.</p>';
+                }
+            }
+
+            function displayRecipes(recipes) {
+                recipesGrid.innerHTML = '';
+                recipes.forEach(recipe => {
+                    const recipeCard = document.createElement('div');
+                    recipeCard.className = 'recipe-card';
+                    recipeCard.innerHTML = `
+                        <div class="recipe-image">
+                            <img src="${recipe.image}" alt="${recipe.title}" />
+                        </div>
+                        <div class="recipe-content">
+                            <h3>${recipe.title}</h3>
+                            <p class="recipe-desc">${recipe.summary ? recipe.summary.replace(/<[^>]*>?/gm, '') : ''}</p>
+                            <div class="recipe-meta">
+                                <span class="category">${recipe.dishTypes ? recipe.dishTypes.join(', ') : 'Various'}</span>
+                                <span class="time">${recipe.readyInMinutes} min</span>
+                            </div>
+                        </div>
+                    `;
+                    recipesGrid.appendChild(recipeCard);
+                });
+            }
+
+            fetchRecipes();
+
+            document.getElementById('searchInput').disabled = true;
+            document.getElementById('searchButton').disabled = true;
+        });
+    </script>
+</body>
+</html>

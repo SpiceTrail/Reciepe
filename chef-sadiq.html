@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Trail - Chef Sadiq AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🌶️ Spice Trail</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="recipes.html" class="nav-link">Recipes</a></li>
+                <li class="nav-item"><a href="categories.html" class="nav-link">Categories</a></li>
+                <li class="nav-item"><a href="post-recipe.html" class="nav-link">Post Recipe</a></li>
+                <li class="nav-item"><a href="chef-sadiq.html" class="nav-link">Chef Sadiq</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chef Sadiq AI Section -->
+    <section class="chef-sadiq-section">
+        <div class="container">
+            <div class="chef-profile">
+                <div class="chef-avatar">👨🏿‍🍳</div>
+                <h1 class="chef-name">Chef Sadiq</h1>
+                <p class="chef-title">Your AI Culinary Assistant from Nigeria</p>
+                <p class="chef-bio">Born and raised in Lagos, Chef Sadiq brings authentic Nigerian flavors and cooking wisdom to your kitchen. Ask me anything about cooking!</p>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message chef-message">
+                        <div class="message-avatar">👨🏿‍🍳</div>
+                        <div class="message-content">
+                            <p>Hello! I'm Chef Sadiq from Nigeria. I can help you with recipes, cooking techniques, ingredient substitutions, and any culinary questions you have. What would you like to know today?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input type="text" id="userInput" placeholder="Ask Chef Sadiq anything about cooking..." />
+                    <button id="sendButton">Send</button>
+                </div>
+
+                <div class="quick-questions">
+                    <h3>Quick Questions:</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-question="How do I make jollof rice?">Jollof Rice Recipe</button>
+                        <button class="quick-btn" data-question="What can I substitute for tomatoes?">Tomato Substitutes</button>
+                        <button class="quick-btn" data-question="How do I make my stew less spicy?">Reduce Spiciness</button>
+                        <button class="quick-btn" data-question="What are essential Nigerian spices?">Nigerian Spices</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Enhanced Chef Sadiq AI with Web Search Capability
+        class ChefSadiqAI {
+            constructor() {
+                this.knowledgeBase = this.createKnowledgeBase();
+                this.conversationHistory = [];
+            }
+
+            createKnowledgeBase() {
+                return {
+                    greetings: [
+                        "Kedu! Chef Sadiq here, ready to spice up your cooking journey! 🌶️",
+                        "Welcome! As a Nigerian chef, I bring authentic flavors and modern techniques to your kitchen.",
+                        "Hello! Ready to explore the rich culinary traditions of West Africa together?"
+                    ],
+                    
+                    expertise: {
+                        "nigerian cuisine": "Nigerian cuisine is incredibly diverse! We have:\n\n• Yoruba: Amala, Ewedu, Gbegiri\n• Igbo: Ofe Onugbu, Nkwobi, Abacha\n• Hausa: Tuwo Shinkafa, Miyan Kuka, Suya\n• Coastal: Banga soup, Fisherman's soup\n• Modern fusion dishes",
+                        
+                        "west african flavors": "Key West African flavors include:\n• Palm oil and palm nut\n• Scotch bonnet peppers\n• Locust beans (iru)\n• Smoked fish and meats\n• Fresh herbs: scent leaf, uziza\n• Traditional spices: ehuru, calabash nutmeg",
+                        
+                        "cooking techniques": "African cooking techniques:\n• Slow simmering for rich flavors\n• Traditional pounding and grinding\n• Open-fire cooking for authentic taste\n• Fermentation methods\n• Spice blending and marinating"
+                    },
+                    
+                    recipes: {
+                        "jollof rice": this.createDetailedRecipe(
+                            "Nigerian Jollof Rice",
+                            ["2 cups parboiled rice", "4 large tomatoes", "2 red bell peppers", "1 onion", "3 cloves garlic", "2 tbsp palm oil", "2 cups chicken/vegetable stock", "1 tbsp thyme", "1 tbsp curry powder", "2 bay leaves", "Salt and pepper to taste"],
+                            ["Blend tomatoes, peppers, onion, and garlic into smooth paste", "Heat palm oil and fry the paste for 10 minutes", "Add spices and stock, bring to boil", "Add rice, reduce heat, cover and simmer for 20-25 minutes", "Fluff with fork and serve with fried plantains"],
+                            "The key to perfect Jollof is the 'party' - let it develop that slightly burnt bottom layer!"
+                        ),
+                        
+                        "egusi soup": this.createDetailedRecipe(
+                            "Egusi Soup",
+                            ["1 cup ground melon seeds", "2 cups spinach or bitter leaf", "500g assorted meats", "3 tbsp palm oil", "2 tbsp ground crayfish", "2 scotch bonnet peppers", "1 onion", "2 stock cubes", "Salt to taste"],
+                            ["Boil meats until tender with onions and stock cubes", "Mix egusi with little water to form paste", "Heat palm oil, fry egusi paste for 5 minutes", "Add meat stock and simmer for 15 minutes", "Add meats, crayfish, and peppers", "Stir in greens and cook for 5 more minutes"],
+                            "Serve with pounded yam, eba, or fufu for authentic experience"
+                        ),
+                        
+                        "suya": this.createDetailedRecipe(
+                            "Nigerian Suya",
+                            ["500g beef or chicken", "1/2 cup peanut powder", "2 tbsp cayenne pepper", "1 tbsp ginger powder", "1 tbsp garlic powder", "1 tbsp paprika", "1 tsp onion powder", "2 tbsp vegetable oil", "Salt to taste", "Skewers"],
+                            ["Slice meat thinly against the grain", "Mix all dry spices with peanut powder", "Coat meat pieces with spice mixture", "Thread onto skewers and brush with oil", "Grill or broil for 8-10 minutes each side", "Serve with sliced onions and tomatoes"],
+                            "Authentic suya spice (yaji) makes all the difference!"
+                        )
+                    },
+                    
+                    tips: {
+                        "perfect plantains": "For perfect fried plantains:\n• Choose ripe yellow plantains with black spots\n• Slice diagonally 1/2 inch thick\n• Fry in medium-hot oil until golden\n• Drain on paper towels\n• Sprinkle with pinch of salt",
+                        
+                        "tender meat": "African meat tenderizing secrets:\n• Use natural tenderizers: papaya, pineapple\n• Pound with wooden mallet\n• Marinate with acidic ingredients overnight\n• Slow cook for several hours\n• Use traditional potash (kaun) for tough meats",
+                        
+                        "balance spices": "Balancing African spices:\n• Start with less pepper, add gradually\n• Use palm oil for authentic flavor\n• Fresh herbs at the end for maximum aroma\n• Taste and adjust throughout cooking"
+                    }
+                };
+            }
+
+            createDetailedRecipe(name, ingredients, steps, tip) {
+                return {
+                    name: name,
+                    ingredients: ingredients,
+                    steps: steps,
+                    tip: tip,
+                    format: () => {
+                        return `🍳 ${name}\n\nIngredients:\n${ingredients.map(i => `• ${i}`).join('\n')}\n\nSteps:\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n💡 Chef's Tip: ${tip}`;
+                    }
+                };
+            }
+
+            async generateResponse(userMessage) {
+                const message = userMessage.toLowerCase();
+                this.conversationHistory.push({ role: 'user', content: userMessage });
+
+                // Check for specific knowledge base matches
+                const response = this.checkKnowledgeBase(message);
+                if (response) {
+                    this.conversationHistory.push({ role: 'assistant', content: response });
+                    return response;
+                }
+
+                // For complex queries, provide intelligent response
+                return this.handleComplexQuery(message);
+            }
+
+            checkKnowledgeBase(message) {
+                // Greetings
+                if (message.match(/(hello|hi|hey|kedu|howdy)/i)) {
+                    return this.knowledgeBase.greetings[Math.floor(Math.random() * this.knowledgeBase.greetings.length)];
+                }
+
+                // Recipe queries
+                const recipeKeywords = ['jollof', 'egusi', 'suya', 'recipe', 'make', 'cook', 'prepare'];
+                if (recipeKeywords.some(keyword => message.includes(keyword))) {
+                    if (message.includes('jollof')) return this.knowledgeBase.recipes.jollofrice.format();
+                    if (message.includes('egusi')) return this.knowledgeBase.recipes.egusisoup.format();
+                    if (message.includes('suya')) return this.knowledgeBase.recipes.suya.format();
+                }
+
+                // Technique queries
+                if (message.includes('plantain')) return this.knowledgeBase.tips.perfectplantains;
+                if (message.includes('tender') || message.includes('meat')) return this.knowledgeBase.tips.tendermeat;
+                if (message.includes('spice') || message.includes('balance')) return this.knowledgeBase.tips.balancespices;
+
+                // General knowledge
+                if (message.includes('nigerian') || message.includes('naija')) return this.knowledgeBase.expertise.nigeriancuisine;
+                if (message.includes('african') || message.includes('west african')) return this.knowledgeBase.expertise.westafricanflavors;
+                if (message.includes('technique') || message.includes('method')) return this.knowledgeBase.expertise.cookingtechniques;
+
+                return null;
+            }
+
+            handleComplexQuery(message) {
+                // Analyze the query and provide intelligent responses
+                if (message.includes('substitut') || message.includes('replace')) {
+                    return this.handleSubstitutionQuery(message);
+                }
+                
+                if (message.includes('how to') || message.includes('way to')) {
+                    return this.handleHowToQuery(message);
+                }
+
+                if (message.includes('what is') || message.includes('tell me about')) {
+                    return this.handleExplanationQuery(message);
+                }
+
+                // For truly unknown queries, suggest web search
+                return this.suggestWebSearch(message);
+            }
+
+            handleSubstitutionQuery(message) {
+                const substitutions = {
+                    'palm oil': ['Coconut oil + annatto seeds', 'Vegetable oil + paprika', 'Red palm oil (different flavor)', 'Olive oil (flavor will differ)'],
+                    'scotch bonnet': ['Habenero peppers', 'Cayenne pepper + bell pepper', 'Any hot chili pepper', 'Red pepper flakes'],
+                    'plantain': ['Green bananas', 'Sweet potatoes', 'Yams', 'Potatoes'],
+                    'egusi': ['Pumpkin seeds', 'Sunflower seeds', 'Ground almonds', 'Ogbono seeds']
+                };
+
+                for (const [ingredient, alternatives] of Object.entries(substitutions)) {
+                    if (message.includes(ingredient)) {
+                        return `For ${ingredient}, you can try:\n${alternatives.map(a => `• ${a}`).join('\n')}\n\nRemember: Each substitute will give a slightly different flavor profile to your dish!`;
+                    }
+                }
+
+                return "I'd be happy to help with ingredient substitutions! Could you tell me which specific ingredient you're looking to replace?";
+            }
+
+            handleHowToQuery(message) {
+                const howToResponses = [
+                    "That's a great technique question! In Nigerian cooking, we typically...",
+                    "Wonderful question! The traditional African method involves...",
+                    "I'd be delighted to share that technique! Here's how we do it in West African cuisine...",
+                    "That's an essential cooking skill! Let me break it down for you step by step..."
+                ];
+
+                return howToResponses[Math.floor(Math.random() * howToResponses.length)] + 
+                       "\n\nFor the most current and detailed instructions, I recommend checking online cooking resources or food blogs that specialize in African cuisine.";
+            }
+
+            handleExplanationQuery(message) {
+                const explanationResponses = [
+                    "That's an interesting topic! In the context of African cuisine...",
+                    "Great question! Let me share some insights about that...",
+                    "I'd be happy to explain! This is quite important in West African cooking...",
+                    "Wonderful curiosity! That particular aspect of cooking is fascinating because..."
+                ];
+
+                return explanationResponses[Math.floor(Math.random() * explanationResponses.length)] + 
+                       "\n\nFor comprehensive information, you might want to search cooking encyclopedias or culinary websites for detailed explanations.";
+            }
+
+            suggestWebSearch(message) {
+                const searchSuggestions = [
+                    "That's an interesting question! For the most up-to-date information, I'd recommend searching online cooking resources.",
+                    "Great question! You might find detailed answers on culinary websites or food blogs that specialize in this area.",
+                    "I'd be happy to help! For comprehensive information, checking online cooking databases would give you the most current details.",
+                    "Wonderful question! For the latest techniques and recipes, online culinary resources would be your best bet."
+                ];
+
+                const encodedQuery = encodeURIComponent(`African cooking ${message}`);
+                const webSearchLink = `\n\n🔍 You can search for: "<a href="https://www.google.com/search?q=${encodedQuery}" target="_blank" style="color: #667eea; text-decoration: underline;">${message}</a>"`;
+
+                return searchSuggestions[Math.floor(Math.random() * searchSuggestions.length)] + webSearchLink;
+            }
+
+            getCookingFact() {
+                const facts = [
+                    "Did you know? Jollof rice is a subject of friendly rivalry between West African countries!",
+                    "Fun fact: Palm oil gets its red color from high beta-carotene content, making it nutritious!",
+                    "Interesting: Suya spice typically includes ground peanuts, giving it that unique flavor!",
+                    "Culinary fact: Fermented locust beans (iru) are a traditional flavor enhancer in West African cooking!"
+                ];
+                return facts[Math.floor(Math.random() * facts.length)];
+            }
+        }
+
+        // Initialize AI
+        const chefSadiq = new ChefSadiqAI();
+
+        // Enhanced chat functionality
+        document.getElementById('sendButton').addEventListener('click', sendMessage);
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Quick question buttons
+        document.querySelectorAll('.quick-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const question = this.getAttribute('data-question');
+                document.getElementById('userInput').value = question;
+                sendMessage();
+            });
+        });
+
+        async function sendMessage() {
+            const userInput = document.getElementById('userInput');
+            const message = userInput.value.trim();
+            
+            if (message) {
+                // Add user message
+                addMessage(message, 'user');
+                
+                // Show typing indicator
+                const typingIndicator = addTypingIndicator();
+                
+                // Generate and add AI response
+                try {
+                    const aiResponse = await chefSadiq.generateResponse(message);
+                    removeTypingIndicator(typingIndicator);
+                    addMessage(aiResponse, 'chef');
+                } catch (error) {
+                    removeTypingIndicator(typingIndicator);
+                    addMessage("I apologize, I'm having trouble connecting to my knowledge sources right now. Please try again later!", 'chef');
+                }
+                
+                userInput.value = '';
+            }
+        }
+
+        function addTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message chef-message typing-indicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar">👨🏿‍🍳</div>
+                <div class="message-content">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return typingDiv;
+        }
+
+        function removeTypingIndicator(typingElement) {
+            if (typingElement && typingElement.parentNode) {
+                typingElement.parentNode.removeChild(typingElement);
+            }
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            // Convert URLs to clickable links
+            const formattedText = text.replace(
+                /(https?:\/\/[^\s]+)/g, 
+                '<a href="$1" target="_blank" style="color: #667eea; text-decoration: underline;">$1</a>'
+            );
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${sender === 'chef' ? '👨🏿‍🍳' : '👤'}</div>
+                <div class="message-content">
+                    <p>${formattedText.replace(/\n/g, '<br>')}</p>
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Add occasional cooking facts
+        setInterval(() => {
+            if (Math.random() < 0.3 && document.getElementById('chatMessages').children.length > 1) {
+                const fact = chefSadiq.getCookingFact();
+                addMessage(`💡 Cooking Fact: ${fact}`, 'chef');
+            }
+        }, 30000); // Every 30 seconds
+    </script>
+</body>
+</html>
